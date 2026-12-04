@@ -142,6 +142,10 @@ Pushing to `main` builds the app and puts it in the `languagefriends/` folder of
 
 The app is served from a `languagefriends` sub-path: `<base href>` in [`wwwroot/index.html`](src/LanguageFriends/wwwroot/index.html) is `languagefriends`. The front page card is in `KidsGames/index.html`; `python -X utf8 tools/make_icons.py --front-page ..\KidsGames\billeder` copies the icon there.
 
+## Changelog
+
+See [CHANGELOG.md](CHANGELOG.md) for what changed in each deployed version. It is rebuilt from the commit history after every deploy (`.github/workflows/changelog.yml`).
+
 ## License & Authorship
 
 This project is distributed under the terms of the [MIT License](LICENSE), except the files listed as not covered in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md): the spoken letters, words and numbers in `wwwroot/audio/`.
