@@ -144,7 +144,7 @@ The app is served from a `languagefriends` sub-path: `<base href>` in [`wwwroot/
 
 ## Changelog
 
-See [CHANGELOG.md](CHANGELOG.md) for what changed in each deployed version. It is rebuilt from the commit history after every deploy (`.github/workflows/changelog.yml`).
+See [CHANGELOG.md](https://github.com/kreaton/LanguageFriends/blob/changelog/CHANGELOG.md) for what changed in each deployed version. It is rebuilt from the commit history after every deploy (`.github/workflows/changelog.yml`).
 
 ## License & Authorship
 
