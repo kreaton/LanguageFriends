@@ -1,8 +1,9 @@
 namespace LanguageFriends.Models;
 
 /// <summary>
-/// The 16 languages and their kids. Danish comes first, since helping children learn Danish is the main idea;
-/// the rest follow speech_voices.csv. The texts were written by hand and should be checked by native speakers.
+/// The 21 languages and their kids. Danish comes first, since helping children learn Danish is the main idea;
+/// the rest follow speech_voices.csv, except Portuguese (next to Spanish) and Latvian, Lithuanian, Estonian and Finnish (after Bulgarian).
+/// The texts were written by hand and should be checked by native speakers.
 /// </summary>
 public static class Languages
 {
@@ -11,7 +12,9 @@ public static class Languages
         "انظر واستمع", "اقرأ واستمع", "استمع فقط",
         "استمع مرة أخرى", "بلغتي", "العب مرة أخرى",
         "الأصوات من صنع الحاسوب (تحويل النص إلى كلام من Microsoft).",
-        "هذا الحرف ليس في أبجديتي.");
+        "هذا الحرف ليس في أبجديتي.",
+        "العدّ",
+        "انقر على صورة أو اضغط على مفتاح رقم");
 
     public static IReadOnlyList<Language> All { get; } =
     [
@@ -21,7 +24,9 @@ public static class Languages
                 "Se og hør", "Læs og hør", "Bare lyt",
                 "Hør igen", "På mit sprog", "Spil igen",
                 "Stemmerne er lavet af en computer (Microsoft tekst-til-tale).",
-                "Mit alfabet har ikke det bogstav.")),
+                "Mit alfabet har ikke det bogstav.",
+                "Tælle",
+                "Klik på et billede eller tryk på et tal")),
 
         new("en-GB", "English", "Oliver", "Hello!", "Well done!", "Try again!",
             new("#fbe3d3", "#d9622b", HairStyle.Short, "#364fc7", "#fcc419", Accessory.None, Freckles: true),
@@ -29,7 +34,9 @@ public static class Languages
                 "See and hear", "Read and hear", "Just listen",
                 "Hear it again", "In my language", "Play again",
                 "The voices are made by a computer (Microsoft text-to-speech).",
-                "My alphabet doesn't have this letter.")),
+                "My alphabet doesn't have this letter.",
+                "Counting",
+                "Click a picture or press a number key")),
 
         new("sv-SE", "Svenska", "Elias", "Hej!", "Bra jobbat!", "Försök igen!",
             new("#f5d6c1", "#c4955a", HairStyle.Spiky, "#fab005", "#1c7ed6"),
@@ -37,7 +44,9 @@ public static class Languages
                 "Se och lyssna", "Läs och lyssna", "Bara lyssna",
                 "Lyssna igen", "På mitt språk", "Spela igen",
                 "Rösterna är gjorda av en dator (Microsoft text-till-tal).",
-                "Mitt alfabet har inte den bokstaven.")),
+                "Mitt alfabet har inte den bokstaven.",
+                "Räkna",
+                "Klicka på en bild eller tryck på en siffra")),
 
         new("nb-NO", "Norsk", "Nora", "Hei!", "Bra!", "Prøv igjen!",
             new("#f7d8c5", "#8d5a3b", HairStyle.Long, "#2f9e44", "#ffffff", Accessory.Beanie, "#e03131"),
@@ -45,7 +54,9 @@ public static class Languages
                 "Se og hør", "Les og hør", "Bare lytt",
                 "Hør igjen", "På mitt språk", "Spill igjen",
                 "Stemmene er laget av en datamaskin (Microsoft tekst-til-tale).",
-                "Alfabetet mitt har ikke den bokstaven.")),
+                "Alfabetet mitt har ikke den bokstaven.",
+                "Telle",
+                "Klikk på et bilde eller trykk på et tall")),
 
         new("fr-FR", "Français", "Léa", "Salut !", "Bravo !", "Essaie encore !",
             new("#efc3a4", "#4a2c1d", HairStyle.Bob, "#ffffff", "#1c3f94", Accessory.Bow, "#e03131", Stripes: true),
@@ -53,7 +64,9 @@ public static class Languages
                 "Regarde et écoute", "Lis et écoute", "Écoute seulement",
                 "Réécouter", "Dans ma langue", "Rejouer",
                 "Les voix sont faites par un ordinateur (synthèse vocale Microsoft).",
-                "Mon alphabet n'a pas cette lettre.")),
+                "Mon alphabet n'a pas cette lettre.",
+                "Compter",
+                "Clique sur une image ou appuie sur un chiffre")),
 
         new("es-ES", "Español", "Mateo", "¡Hola!", "¡Muy bien!", "¡Inténtalo otra vez!",
             new("#e3b08a", "#2b1b12", HairStyle.Curly, "#fd7e14", "#ffe066"),
@@ -61,7 +74,19 @@ public static class Languages
                 "Mira y escucha", "Lee y escucha", "Solo escucha",
                 "Escuchar otra vez", "En mi idioma", "Jugar otra vez",
                 "Las voces las hace un ordenador (texto a voz de Microsoft).",
-                "Mi alfabeto no tiene esta letra.")),
+                "Mi alfabeto no tiene esta letra.",
+                "Contar",
+                "Haz clic en una imagen o pulsa un número")),
+
+        new("pt-PT", "Português", "Inês", "Olá!", "Muito bem!", "Tenta outra vez!",
+            new("#e8b48f", "#3b2314", HairStyle.Braid, "#c92a2a", "#2b8a3e", Accessory.Bow, "#2b8a3e"),
+            new("Que língua queres aprender?", "Letras", "Palavras", "Números",
+                "Vê e ouve", "Lê e ouve", "Só ouve",
+                "Ouvir outra vez", "Na minha língua", "Jogar outra vez",
+                "As vozes são feitas por um computador (texto para voz da Microsoft).",
+                "O meu alfabeto não tem esta letra.",
+                "Contar",
+                "Clica numa imagem ou carrega num número")),
 
         new("it-IT", "Italiano", "Giulia", "Ciao!", "Bravo!", "Riprova!",
             new("#ebbd98", "#3b2416", HairStyle.Long, "#12b886", "#ffffff", Accessory.Headband, "#fcc419"),
@@ -69,7 +94,9 @@ public static class Languages
                 "Guarda e ascolta", "Leggi e ascolta", "Solo ascolto",
                 "Ascolta di nuovo", "Nella mia lingua", "Gioca ancora",
                 "Le voci sono fatte da un computer (sintesi vocale Microsoft).",
-                "Il mio alfabeto non ha questa lettera.")),
+                "Il mio alfabeto non ha questa lettera.",
+                "Contare",
+                "Clicca su un'immagine o premi un numero")),
 
         new("nl-NL", "Nederlands", "Daan", "Hoi!", "Goed zo!", "Probeer het nog eens!",
             new("#f9dfcc", "#ffd43b", HairStyle.Short, "#ff922b", "#ffffff", Accessory.Cap, "#1c7ed6"),
@@ -77,7 +104,9 @@ public static class Languages
                 "Kijk en luister", "Lees en luister", "Alleen luisteren",
                 "Nog een keer horen", "In mijn taal", "Opnieuw spelen",
                 "De stemmen zijn door een computer gemaakt (Microsoft tekst-naar-spraak).",
-                "Mijn alfabet heeft deze letter niet.")),
+                "Mijn alfabet heeft deze letter niet.",
+                "Tellen",
+                "Klik op een plaatje of druk op een cijfer")),
 
         new("de-DE", "Deutsch", "Mia", "Hallo!", "Super!", "Versuch es noch mal!",
             new("#f6cfb7", "#a0522d", HairStyle.Ponytail, "#7048e8", "#ffffff", Accessory.HairClip, "#ff6b6b"),
@@ -85,7 +114,9 @@ public static class Languages
                 "Sehen und hören", "Lesen und hören", "Nur zuhören",
                 "Nochmal hören", "In meiner Sprache", "Nochmal spielen",
                 "Die Stimmen macht ein Computer (Microsoft Text-to-Speech).",
-                "Mein Alphabet hat diesen Buchstaben nicht.")),
+                "Mein Alphabet hat diesen Buchstaben nicht.",
+                "Zählen",
+                "Klicke auf ein Bild oder drücke eine Zahl")),
 
         new("pl-PL", "Polski", "Kuba", "Cześć!", "Brawo!", "Spróbuj jeszcze raz!",
             new("#f8d7c2", "#e9c46a", HairStyle.Spiky, "#15aabf", "#ffffff"),
@@ -93,7 +124,9 @@ public static class Languages
                 "Patrz i słuchaj", "Czytaj i słuchaj", "Tylko słuchaj",
                 "Posłuchaj jeszcze raz", "W moim języku", "Zagraj jeszcze raz",
                 "Głosy są tworzone przez komputer (syntezator mowy Microsoft).",
-                "W moim alfabecie nie ma tej litery.")),
+                "W moim alfabecie nie ma tej litery.",
+                "Liczenie",
+                "Kliknij obrazek albo naciśnij cyfrę")),
 
         new("uk-UA", "Українська", "Софійка", "Привіт!", "Молодець!", "Спробуй ще раз!",
             new("#f9dbc8", "#f0cf85", HairStyle.Braid, "#339af0", "#ffd43b", Accessory.FlowerCrown),
@@ -101,7 +134,9 @@ public static class Languages
                 "Дивись і слухай", "Читай і слухай", "Тільки слухай",
                 "Послухати ще раз", "Моєю мовою", "Грати ще раз",
                 "Голоси створив комп’ютер (синтез мовлення Microsoft).",
-                "У моєму алфавіті немає цієї літери.")),
+                "У моєму алфавіті немає цієї літери.",
+                "Лічба",
+                "Натисни на картинку або клавішу з цифрою")),
 
         new("ro-RO", "Română", "Andrei", "Salut!", "Bravo!", "Mai încearcă!",
             new("#edc3a2", "#3d2b1f", HairStyle.Short, "#1971c2", "#ffd43b", Accessory.Glasses, "#343a40"),
@@ -109,7 +144,9 @@ public static class Languages
                 "Privește și ascultă", "Citește și ascultă", "Doar ascultă",
                 "Ascultă din nou", "În limba mea", "Joacă din nou",
                 "Vocile sunt făcute de un computer (sinteză vocală Microsoft).",
-                "Alfabetul meu nu are această literă.")),
+                "Alfabetul meu nu are această literă.",
+                "Numărare",
+                "Apasă pe o imagine sau pe o tastă cu cifră")),
 
         new("bg-BG", "Български", "Мила", "Здравей!", "Браво!", "Опитай пак!",
             new("#ebc1a1", "#2d1e16", HairStyle.Ponytail, "#e64980", "#ffffff", Accessory.Flower, "#ffffff"),
@@ -117,7 +154,49 @@ public static class Languages
                 "Гледай и слушай", "Чети и слушай", "Само слушай",
                 "Чуй отново", "На моя език", "Играй отново",
                 "Гласовете са направени от компютър (синтез на реч Microsoft).",
-                "В моята азбука няма тази буква.")),
+                "В моята азбука няма тази буква.",
+                "Броене",
+                "Натисни картинка или клавиш с цифра")),
+
+        new("lv-LV", "Latviešu", "Jānis", "Sveiki!", "Malacis!", "Mēģini vēlreiz!",
+            new("#f8dccb", "#d8b56a", HairStyle.Curly, "#9e1b32", "#ffffff", Accessory.None, Freckles: true),
+            new("Kuru valodu tu gribi mācīties?", "Burti", "Vārdi", "Skaitļi",
+                "Skaties un klausies", "Lasi un klausies", "Tikai klausies",
+                "Klausīties vēlreiz", "Manā valodā", "Spēlēt vēlreiz",
+                "Balsis ir veidojis dators (Microsoft teksta pārveide runā).",
+                "Manā alfabētā nav šī burta.",
+                "Skaitīšana",
+                "Noklikšķini uz attēla vai nospied cipara taustiņu")),
+
+        new("lt-LT", "Lietuvių", "Lukas", "Labas!", "Šaunu!", "Bandyk dar kartą!",
+            new("#f5d3bd", "#7a4a2a", HairStyle.Spiky, "#fcc419", "#2b8a3e", Accessory.Cap, "#c92a2a"),
+            new("Kokią kalbą nori išmokti?", "Raidės", "Žodžiai", "Skaičiai",
+                "Žiūrėk ir klausyk", "Skaityk ir klausyk", "Tik klausyk",
+                "Klausyti dar kartą", "Mano kalba", "Žaisti dar kartą",
+                "Balsus sukūrė kompiuteris (Microsoft teksto vertimas į kalbą).",
+                "Mano abėcėlėje nėra šios raidės.",
+                "Skaičiavimas",
+                "Spustelėk paveikslėlį arba paspausk skaičiaus klavišą")),
+
+        new("et-EE", "Eesti", "Mari", "Tere!", "Tubli!", "Proovi uuesti!",
+            new("#f9dcc8", "#c9a063", HairStyle.Pigtails, "#1864ab", "#212529", Accessory.Bow, "#ffffff"),
+            new("Millist keelt sa tahad õppida?", "Tähed", "Sõnad", "Numbrid",
+                "Vaata ja kuula", "Loe ja kuula", "Ainult kuula",
+                "Kuula uuesti", "Minu keeles", "Mängi uuesti",
+                "Hääled on teinud arvuti (Microsofti kõnesüntees).",
+                "Minu tähestikus pole seda tähte.",
+                "Loendamine",
+                "Klõpsa pildil või vajuta numbriklahvi")),
+
+        new("fi-FI", "Suomi", "Aino", "Hei!", "Hienoa!", "Yritä uudelleen!",
+            new("#fbe4d5", "#f4d58d", HairStyle.Long, "#1c7ed6", "#ffffff", Accessory.Headband, "#ffffff"),
+            new("Mitä kieltä haluat oppia?", "Kirjaimet", "Sanat", "Numerot",
+                "Katso ja kuuntele", "Lue ja kuuntele", "Vain kuuntele",
+                "Kuuntele uudelleen", "Omalla kielelläni", "Pelaa uudelleen",
+                "Äänet on tehnyt tietokone (Microsoftin tekstistä puheeksi).",
+                "Aakkosissani ei ole tätä kirjainta.",
+                "Laskeminen",
+                "Napsauta kuvaa tai paina numeronäppäintä")),
 
         new("tr-TR", "Türkçe", "Emir", "Merhaba!", "Aferin!", "Tekrar dene!",
             new("#dba47c", "#1f1410", HairStyle.Short, "#0ca678", "#ffffff"),
@@ -125,7 +204,9 @@ public static class Languages
                 "Bak ve dinle", "Oku ve dinle", "Sadece dinle",
                 "Tekrar dinle", "Benim dilimde", "Tekrar oyna",
                 "Sesler bir bilgisayar tarafından yapıldı (Microsoft metin okuma).",
-                "Alfabemde bu harf yok.")),
+                "Alfabemde bu harf yok.",
+                "Sayma",
+                "Bir resme tıkla ya da bir rakam tuşuna bas")),
 
         new("ar-LB", "العربية · لبنان", "ليلى", "مرحبا!", "أحسنت!", "حاول مرة أخرى!",
             new("#d49c73", "#2a1a12", HairStyle.CurlyLong, "#f783ac", "#ffffff", Accessory.Flower, "#ffd43b"),

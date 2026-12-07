@@ -14,27 +14,30 @@
 
 ▶️ **Play it:** <https://kreaton.github.io/KidsGames/languagefriends/>
 
-The main idea is to help immigrant children learn Danish, and to let Danish children hear and play with the languages of their classmates. There are 16 languages, each with its own cartoon kid. The kid of the language you are learning says the question; your own kid helps by saying it in your language.
+The main idea is to help immigrant children learn Danish, and to let Danish children hear and play with the languages of their classmates. There are 21 languages, each with its own cartoon kid. The kid of the language you are learning says the question; your own kid helps by saying it in your language.
 
 It is a Blazor WebAssembly app (.NET 10) that runs entirely in the browser, with no server or backend. In Danish the game is also called *Sprogvenner*.
 
 ## How to play
 
-1. **Who are you?** Tap the kid who speaks your language. Every kid says hello in their own language.
-2. **What do you want to learn?** Tap the kid whose language you want to learn. Freja (Danish) is marked. From here on, the game's buttons and texts are in your own language.
-3. Pick a **level** and a **game**.
+1. **What do you want to learn?** Tap the kid whose language you want to learn. Freja (Danish) is marked. Every kid says hello in their own language and wears a round flag pin.
+2. **Who are you?** Tap the kid who speaks your language. From here on, the game's buttons and texts are in your own language.
+3. Pick a **level**, a **difficulty** and a **game**.
 
 | Game | You hear… | You tap… |
 |---|---|---|
 | 🔤 **Letters** | A letter of the language you are learning | The letter in its whole alphabet (right to left for Arabic) |
 | 🐱 **Words** | A word, such as *kat* | The right picture (emoji) |
-| 🔢 **Numbers** | A number from 1 to 10 | The number in a row of 1–10 |
+| 🔢 **Numbers** | A number from 1 to 10, 20 or 30 | The number among 1–10, 1–20 or 1–30 |
+| 1→2→3 **Counting** | The numbers in order, 1, 2, 3 … | The next number |
 
-A round is 10 questions. The teacher kid says the question; tap their 🔊 to hear it again. Your own kid has the same 🔊 button, which says it in your language. For a letter your alphabet doesn't have (Ø for a Ukrainian child, for example), that button is greyed out, and tapping it makes the kid shrug and say so.
+A round is 10 questions (Counting goes through every number, so 10, 20 or 30). In the Words game the keys 1–9 tap the pictures; each picture has its number in the corner. The teacher kid says the question; tap their 🔊 to hear it again. Your own kid has the same 🔊 button, which says it in your language. For a letter your alphabet doesn't have (Ø for a Ukrainian child, for example), that button is greyed out, and tapping it makes the kid shrug and say so.
 
 A right answer plays a little "ding-ding", both kids cheer, the teacher shows "Flot!" (or "Bravo !", "Молодець!" …), your own kid says the word in your language (unless you already tapped your 🔊 for that question), and the answer is shown in both languages. A wrong answer plays a soft "boop-boop": the teacher says "Try again!" in their language and your kid says it in yours. After two misses the right tile starts to glow.
 
-The dots at the top show the round: ⭐ right first time, 🟢 right with a miss. At the end there are 1–3 stars (10 of 10 first time is 3, 7 or more is 2, finishing is always 1). The best stars for each language pair, game and level are remembered in the browser and shown on the game buttons.
+In Words and Counting the ➜ button (or → / Enter) moves on without finding the answer: it shows the answer, your own kid says it, and the next question comes (no star for that one). After a right answer it moves on at once instead of waiting.
+
+The dots at the top show the round: ⭐ right first time, 🟢 right with a miss, grey moved on with ➜. At the end there are 1–3 stars (all right first time is 3, 70 % or more is 2, finishing is always 1). The best stars for each language pair, game, level and difficulty are remembered in the browser and shown on the game buttons.
 
 ### Levels
 
@@ -42,26 +45,39 @@ The level decides how much is written on the screen:
 
 | Level | Letters | Words | Numbers |
 |---|---|---|---|
-| ⭐ **See and hear** | The letter is shown; the tiles are in alphabet order with the lower-case letter under each | The word is shown in both languages; 3 pictures | The number word is shown in both languages and under each tile |
-| ⭐⭐ **Read and hear** | Only heard; tiles in order | The word is shown only in the language being learned; 6 pictures | The number word only in the language being learned |
-| ⭐⭐⭐ **Just listen** | Only heard; tiles shuffled | Only heard; 9 pictures | Only heard; tiles shuffled |
+| ⭐ **See and hear** | The letter is shown; the tiles are in alphabet order with the lower-case letter under each | The word is shown in the language being learned (your own kid only says it in your language) | The number word is shown in both languages and under each tile |
+| ⭐⭐ **Read and hear** | Only heard; tiles in order | The word is shown only in the language being learned | The number word only in the language being learned |
+| ⭐⭐⭐ **Just listen** | Only heard; tiles shuffled | Only heard | Only heard; tiles shuffled |
 
-The answer is always written in both languages once it has been found.
+Once the answer is found it is written in both languages, except in Words, where the picture is enough: your own kid says the word in your language but doesn't write it.
+
+### Difficulty
+
+The difficulty (🌱 🌿 🌳) decides how much there is to choose from. It doesn't change the Letters game.
+
+| Difficulty | Words | Numbers and Counting |
+|---|---|---|
+| 🌱 Easy | 3 pictures | 1–10 |
+| 🌿 Medium | 6 pictures | 1–20 |
+| 🌳 Hard | 9 pictures | 1–30 |
 
 ### The kids
 
 | Language | Kid | Language | Kid |
 |---|---|---|---|
-| Danish | Freja | Polish | Kuba |
-| English (UK) | Oliver | Ukrainian | Софійка (Sofiika) |
-| Swedish | Elias | Romanian | Andrei |
-| Norwegian | Nora | Bulgarian | Мила (Mila) |
-| French | Léa | Turkish | Emir |
-| Spanish | Mateo | Arabic (Lebanon) | ليلى (Layla) |
-| Italian | Giulia | Arabic (Standard) | عمر (Omar) |
-| Dutch | Daan | German | Mia |
+| Danish | Freja | Ukrainian | Софійка (Sofiika) |
+| English (UK) | Oliver | Romanian | Andrei |
+| Swedish | Elias | Bulgarian | Мила (Mila) |
+| Norwegian | Nora | Latvian | Jānis |
+| French | Léa | Lithuanian | Lukas |
+| Spanish | Mateo | Estonian | Mari |
+| Portuguese | Inês | Finnish | Aino |
+| Italian | Giulia | Turkish | Emir |
+| Dutch | Daan | Arabic (Lebanon) | ليلى (Layla) |
+| German | Mia | Arabic (Standard) | عمر (Omar) |
+| Polish | Kuba | | |
 
-The kids are drawn as SVG in code ([`Components/Kid.razor`](src/LanguageFriends/Components/Kid.razor)) from a few settings each: skin, hair colour and style, shirt, and an accessory such as glasses, a beanie or a flower crown ([`Models/Languages.cs`](src/LanguageFriends/Models/Languages.cs)). They have four moods: idle (gently bobbing and blinking), talking, happy (jumping with their arms up) and oops (a little head shake).
+The kids are drawn as SVG in code ([`Components/Kid.razor`](src/LanguageFriends/Components/Kid.razor)) from a few settings each: skin, hair colour and style, shirt, and an accessory such as glasses, a beanie or a flower crown ([`Models/Languages.cs`](src/LanguageFriends/Models/Languages.cs)). The flags are simplified SVG pins without coats of arms ([`Components/Flag.razor`](src/LanguageFriends/Components/Flag.razor)). Layla (Lebanese Arabic) wears the flag of Lebanon; Omar speaks Standard Arabic, which belongs to many countries, so he wears a green pin with the letter ع instead of a flag. They have four moods: idle (gently bobbing and blinking), talking, happy (jumping with their arms up) and oops (a little head shake).
 
 The 🔔 button turns the small effect sounds on and off. The spoken letters, words and numbers always play, because they are the game.
 
@@ -72,7 +88,7 @@ Everything comes from the **Audio** project (`repos2026-2\Audio`): the CSV files
 | Source in Audio | Used for |
 |---|---|
 | `alphabets.csv` | The letters of each language, in order |
-| `numbertext_selected.csv` | The numbers 1–10 written out |
+| `numbertext_selected.csv` | The numbers 1–30 written out |
 | `dictionary.csv` | The 83 picture words: emoji and the word in every language |
 | `speech_voices.csv` | The list of languages |
 | `outputaudio/<language>/{alphabet,numbers,dictionary}/*_female.mp3` | The spoken letters, numbers and words |
@@ -110,7 +126,7 @@ src/LanguageFriends/
   Components/Game.razor          The screens: pick languages, menu, playing, round done
   Components/Kid.razor           The cartoon kid (SVG) and its moods
   Components/LanguageCheck.razor The Check language pane: step through and hear every letter, number and word
-  Models/Languages.cs            The 16 languages: kid, look, greetings and the game's texts
+  Models/Languages.cs            The 21 languages: kid, look, greetings and the game's texts
   Models/Language.cs, Kid.cs, UiText.cs
   Services/Round.cs              The rules: questions, levels, choices, score and stars
   Services/GameData.cs           Loads data/friends.json and knows where each sound is

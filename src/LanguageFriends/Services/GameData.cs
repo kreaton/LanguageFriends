@@ -28,7 +28,7 @@ public partial class AppJsonContext : JsonSerializerContext;
 
 /// <summary>
 /// Loads data/friends.json (written by tools/build_data.py from the Audio project) and knows where every sound is:
-/// audio/&lt;language&gt;/alphabet/A01.mp3 (the letters in alphabet order), numbers/N01.mp3 (1–10) and
+/// audio/&lt;language&gt;/alphabet/A01.mp3 (the letters in alphabet order), numbers/N01.mp3 (1–30) and
 /// dictionary/D001.mp3 (the picture words).
 /// </summary>
 public sealed class GameData(HttpClient http)

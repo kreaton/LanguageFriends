@@ -24,7 +24,7 @@ REPO = Path(__file__).resolve().parent.parent
 WWWROOT = REPO / "src" / "LanguageFriends" / "wwwroot"
 
 
-# The number sounds are the voice reading the digits "1" … "10", so the written word must be what the
+# The number sounds are the voice reading the digits "1" … "30", so the written word must be what the
 # voice says. CLDR (numbertext_selected.csv) has the counting form "et" for Danish 1, but the Danish voice
 # reads "1" as "en", which is also what most Danes say when counting.
 NUMBER_FIXES = {("da-DK", 1): "en"}
@@ -82,8 +82,8 @@ def main(audio_root: Path) -> None:
         nums = [NUMBER_FIXES.get((lang, i + 1), text) for i, text in enumerate(numbers[lang])]
         # The CSV text of every number word changed by NUMBER_FIXES, shown by the Check language pane.
         changed = {str(n): numbers[lang][n - 1] for (code, n) in NUMBER_FIXES if code == lang}
-        if len(nums) != 10:
-            sys.exit(f"{lang}: expected the numbers 1-10, found {len(nums)}")
+        if len(nums) != 30:
+            sys.exit(f"{lang}: expected the numbers 1-30, found {len(nums)}")
         for i in range(len(letters)):
             need(lang, "alphabet", f"A{i + 1:02}")
         for i in range(len(nums)):

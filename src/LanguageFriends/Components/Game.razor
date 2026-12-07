@@ -10,8 +10,8 @@
     <header class="title">
         <button type="button" class="logo" @onclick="GoHome" title="Language Friends">
             <span class="logo-heads" aria-hidden="true">
-                <Kid Language="@Languages.All[0]" />
-                <Kid Language="@Languages.All[10]" />
+                <Kid Language="@Languages.All[0]" ShowFlag="false" />
+                <Kid Language="@(Languages.Find("uk-UA")!)" ShowFlag="false" />
             </span>
             <h1>Language Friends</h1>
         </button>
@@ -41,16 +41,16 @@
     {
         switch (_screen)
         {
-            case Screen.PickFrom:
+            case Screen.PickTo:
                 <section class="picker">
                     <h2 class="picker-title">
-                        <span>🗣️ Hvilket sprog taler du?</span>
-                        <span class="sub">Which language do you speak?</span>
+                        <span>📚 Hvilket sprog vil du lære?</span>
+                        <span class="sub">Which language do you want to learn?</span>
                     </h2>
                     <div class="kid-grid">
                         @foreach (var lang in Languages.All)
                         {
-                            <button type="button" class="kid-card" lang="@lang.Lang" @onclick="() => PickFrom(lang)">
+                            <button type="button" class="kid-card @(lang.Code == "da-DK" ? "featured" : "")" lang="@lang.Lang" @onclick="() => PickTo(lang)">
                                 <span class="hello" dir="@lang.Dir">@lang.Hello</span>
                                 <Kid Language="@lang" />
                                 <span class="kid-name" dir="@lang.Dir">@lang.KidName</span>
@@ -61,16 +61,17 @@
                 </section>
                 break;
 
-            case Screen.PickTo:
+            case Screen.PickFrom:
                 <section class="picker">
-                    <h2 class="picker-title" dir="@From.Dir">
-                        <button type="button" class="back-btn" @onclick="() => Show(Screen.PickFrom)" aria-label="←">←</button>
-                        <span>📚 @From.Ui.LearnWhich</span>
+                    <h2 class="picker-title">
+                        <button type="button" class="back-btn" @onclick="() => Show(Screen.PickTo)" aria-label="←">←</button>
+                        <span>🗣️ Hvilket sprog taler du?</span>
+                        <span class="sub">Which language do you speak?</span>
                     </h2>
                     <div class="kid-grid">
-                        @foreach (var lang in Languages.All.Where(l => l != _from))
+                        @foreach (var lang in Languages.All.Where(l => l != _to))
                         {
-                            <button type="button" class="kid-card @(lang.Code == "da-DK" ? "featured" : "")" lang="@lang.Lang" @onclick="() => PickTo(lang)">
+                            <button type="button" class="kid-card" lang="@lang.Lang" @onclick="() => PickFrom(lang)">
                                 <span class="hello" dir="@lang.Dir">@lang.Hello</span>
                                 <Kid Language="@lang" />
                                 <span class="kid-name" dir="@lang.Dir">@lang.KidName</span>
@@ -106,6 +107,23 @@
                         }
                     </div>
 
+                    <div class="levels difficulties" role="group" aria-label="1–3">
+                        @for (var difficulty = 1; difficulty <= 3; difficulty++)
+                        {
+                            var d = difficulty;
+                            <button type="button" class="level-btn diff-btn @(d == _difficulty ? "active" : "")" aria-pressed="@(d == _difficulty)" @onclick="() => SetDifficulty(d)">
+                                <span class="level-icons" aria-hidden="true">@DifficultyIcon(d)</span>
+                                <span class="diff-pics" aria-label="@($"{Round.Pictures(d)} 🖼️")">
+                                    @for (var i = 0; i < Round.Pictures(d); i++)
+                                    {
+                                        <i></i>
+                                    }
+                                </span>
+                                <span class="level-name">1–@Round.TopNumber(d)</span>
+                            </button>
+                        }
+                    </div>
+
                     <div class="modes">
                         @foreach (var mode in Enum.GetValues<GameMode>())
                         {
@@ -130,7 +148,7 @@
                 <section class="play">
                     <div class="play-top">
                         <button type="button" class="back-btn" @onclick="() => Show(Screen.Menu)" aria-label="✕">✕</button>
-                        <ol class="dots" aria-label="@($"{_round.Index + 1}/{_round.Count}")">
+                        <ol class="dots @(_round.Count > 12 ? "many" : "")" aria-label="@($"{_round.Index + 1}/{_round.Count}")">
                             @for (var i = 0; i < _round.Count; i++)
                             {
                                 <li class="@DotClass(i)"></li>
@@ -144,7 +162,10 @@
                             <div class="bubble big" dir="@To.Dir" lang="@To.Lang">
                                 @if (_round.Solved)
                                 {
-                                    <span class="praise">@To.Praise</span>
+                                    @if (!_skipped.Contains(_round.Index))
+                                    {
+                                        <span class="praise">@To.Praise</span>
+                                    }
                                     <span class="said">@SolvedText(q)</span>
                                 }
                                 else if (_wrongFlash)
@@ -161,7 +182,7 @@
 
                         <div class="helper">
                             <div class="bubble" dir="@From.Dir" lang="@From.Lang">
-                                @if (_round.Solved && q.OwnText is not null)
+                                @if (_round.Solved && _round.ShowOwnAnswer && q.OwnText is not null)
                                 {
                                     <span class="said">@q.OwnText</span>
                                 }
@@ -183,16 +204,21 @@
                         </div>
                     </div>
 
-                    <div class="board board-@_round.Mode.ToString().ToLowerInvariant() @(_round.Mode == GameMode.Words ? $"n{q.Choices.Count}" : "")"
+                    <div class="board board-@BoardKind(_round.Mode) @(_round.Mode == GameMode.Words ? $"n{q.Choices.Count}" : "")"
                          dir="@(_round.Mode == GameMode.Letters ? To.Dir : "ltr")" lang="@To.Lang">
-                        @foreach (var choice in q.Choices)
+                        @for (var ci = 0; ci < q.Choices.Count; ci++)
                         {
-                            var c = choice;
+                            var c = q.Choices[ci];
+                            var keyNumber = ci + 1;
                             var right = _round.Solved && c.Key == q.AnswerKey;
                             var wrong = _round.Wrong.Contains(c.Key);
                             var hint = !_round.Solved && _round.ShowHint && c.Key == q.AnswerKey;
                             <button type="button" class="tile @(right ? "right" : "") @(wrong ? "wrong" : "") @(hint ? "hint" : "")"
                                     disabled="@(wrong || (_round.Solved && !right))" @onclick="() => Tap(c)">
+                                @if (_round.Mode == GameMode.Words && keyNumber <= 9)
+                                {
+                                    <span class="tile-key" aria-hidden="true">@keyNumber</span>
+                                }
                                 <span class="tile-main">@c.Display</span>
                                 @if (right && _round.Mode != GameMode.Letters)
                                 {
@@ -205,6 +231,19 @@
                             </button>
                         }
                     </div>
+
+                    @if (HasNext)
+                    {
+                        <div class="next-row">
+                            @if (_round.Mode == GameMode.Words)
+                            {
+                                <span class="pick-hint" dir="@From.Dir" lang="@From.Lang">👆 @From.Ui.PickHint ⌨️</span>
+                            }
+                            <button type="button" class="next-btn" @onclick="NextAsync" title="→" aria-label="→">
+                                <span aria-hidden="true">➜</span>
+                            </button>
+                        </div>
+                    }
                 </section>
                 break;
 
@@ -252,14 +291,17 @@
 @code {
     private enum Screen { PickFrom, PickTo, Menu, Play, Done }
 
-    private Screen _screen = Screen.PickFrom;
+    private Screen _screen = Screen.PickTo;   // first: which language to learn; then: which one you speak
     private Language? _from;
     private Language? _to;
     private Language From => _from!;
     private Language To => _to!;
     private int _level = 1;
+    private int _difficulty = 1;   // 1–3: how many pictures (3, 6, 9) and how far the numbers go (10, 20, 30)
+    private DotNetObjectReference<Game>? _self;
     private Round? _round;
     private readonly List<bool?> _results = [];   // per question: true = first try, false = with help
+    private readonly HashSet<int> _skipped = [];  // questions moved on from with the ➜ button before answering
     private readonly Dictionary<GameMode, int> _best = [];
     private bool _newBest;
 
@@ -281,6 +323,10 @@
         if (!firstRender) return;
         Sound.Effects = await Store.GetAsync("effects") != "off";
         _level = int.TryParse(await Store.GetAsync("level"), out var lv) ? Math.Clamp(lv, 1, 3) : 1;
+        _difficulty = int.TryParse(await Store.GetAsync("difficulty"), out var df) ? Math.Clamp(df, 1, 3) : 1;
+        _self = DotNetObjectReference.Create(this);
+        try { await JS.InvokeVoidAsync("friends.listenGameKeys", _self); }
+        catch (JSException) { }
         _from = Languages.Find(await Store.GetAsync("from"));
         _to = Languages.Find(await Store.GetAsync("to"));
         if (_from is not null && _to is not null && _from != _to)
@@ -288,9 +334,9 @@
             await LoadBestAsync();
             _screen = Screen.Menu;
         }
-        else if (_from is not null)
+        else if (_to is not null)
         {
-            _screen = Screen.PickTo;
+            _screen = Screen.PickFrom;
         }
         StateHasChanged();
     }
@@ -308,9 +354,9 @@
 
     private void ToTop() => _ = JS.InvokeVoidAsync("scrollTo", 0, 0).AsTask().ContinueWith(_ => { });
 
-    private void GoHome() => Show(_from is not null && _to is not null ? Screen.Menu : Screen.PickFrom);
+    private void GoHome() => Show(_from is not null && _to is not null ? Screen.Menu : Screen.PickTo);
 
-    private void ChangeLanguages() => Show(Screen.PickFrom);
+    private void ChangeLanguages() => Show(Screen.PickTo);
 
     private void OpenCheck()
     {
@@ -338,18 +384,18 @@
         await AskAsync();
     }
 
-    private async Task PickFrom(Language lang)
-    {
-        _from = lang;
-        if (_to == lang) _to = null;
-        await Store.SetAsync("from", lang.Code);
-        Show(Screen.PickTo);
-    }
-
     private async Task PickTo(Language lang)
     {
         _to = lang;
+        if (_from == lang) _from = null;
         await Store.SetAsync("to", lang.Code);
+        Show(Screen.PickFrom);
+    }
+
+    private async Task PickFrom(Language lang)
+    {
+        _from = lang;
+        await Store.SetAsync("from", lang.Code);
         Show(Screen.Menu);
     }
 
@@ -358,6 +404,31 @@
         _level = level;
         await Store.SetAsync("level", level.ToString(CultureInfo.InvariantCulture));
         await LoadBestAsync();
+    }
+
+    private async Task SetDifficulty(int difficulty)
+    {
+        _difficulty = difficulty;
+        await Store.SetAsync("difficulty", difficulty.ToString(CultureInfo.InvariantCulture));
+        await LoadBestAsync();
+    }
+
+    /// <summary>Keys 1–9 tap the picture with that number in the Words game; 0 is → (the ➜ button).</summary>
+    [JSInvokable]
+    public async Task GameKey(int number)
+    {
+        if (_checking || _screen != Screen.Play || _round is null) return;
+        if (number == 0)
+        {
+            if (HasNext) await NextAsync();
+            return;
+        }
+        if (_round is not { Mode: GameMode.Words, Solved: false }) return;
+        var choices = _round.Current.Choices;
+        if (number < 1 || number > choices.Count) return;
+        var choice = choices[number - 1];
+        if (_round.Wrong.Contains(choice.Key)) return;
+        await Tap(choice);
     }
 
     private async Task ToggleEffects()
@@ -370,7 +441,7 @@
     {
         if (_from is null || _to is null) return;
         foreach (var m in Enum.GetValues<GameMode>())
-            _best[m] = await Store.GetStarsAsync(From.Code, To.Code, m, _level);
+            _best[m] = await Store.GetStarsAsync(From.Code, To.Code, m, _level, _difficulty);
     }
 
     private async Task LoadBestThenRender()
@@ -385,9 +456,10 @@
 
     private void Start(GameMode mode)
     {
-        _round = new Round(Data, mode, _level, _from!, _to!);
+        _round = new Round(Data, mode, _level, _from!, _to!, _difficulty);
         _results.Clear();
         _results.AddRange(Enumerable.Repeat<bool?>(null, _round.Count));
+        _skipped.Clear();
         _newBest = false;
         _screen = Screen.Play;
         ToTop();
@@ -499,10 +571,52 @@
         await SayTarget(token);
     }
 
+    /// <summary>Words and Counting have a ➜ button, so the child can move on without finding the picture or number.</summary>
+    private bool HasNext => _round is { Mode: GameMode.Words or GameMode.Count };
+
+    /// <summary>
+    /// The ➜ button. Before the question is answered it shows the answer, the child's own kid says it, and the
+    /// game moves on (no star for that question). After it is answered it moves on at once, without the wait.
+    /// </summary>
+    private async Task NextAsync()
+    {
+        if (_round is null || _screen != Screen.Play) return;
+        var token = ++_token;
+        await Sound.StopAsync();
+        if (!_round.Solved)
+        {
+            var index = _round.Index;
+            _round.Reveal();
+            _skipped.Add(index);
+            _results[index] = null;
+            _wrongFlash = false;
+            _notInMine = false;
+            _teacherMood = Mood.Idle;
+            _helperMood = Mood.Idle;
+            if (_round.Current.OwnAudio is { } own && !_ownHeard)
+            {
+                _helperMood = Mood.Talk;
+                StateHasChanged();
+                await Sound.SayAsync(own);
+                if (token != _token) return;
+                _helperMood = Mood.Idle;
+            }
+            StateHasChanged();
+            if (!await Pause(1200, token)) return;
+        }
+        if (_round.IsLast)
+        {
+            await FinishAsync();
+            return;
+        }
+        _round.Next();
+        await AskAsync();
+    }
+
     private async Task FinishAsync()
     {
         _token++;
-        _newBest = await Store.SaveStarsAsync(From.Code, To.Code, _round!.Mode, _round.Level, _round.Stars);
+        _newBest = await Store.SaveStarsAsync(From.Code, To.Code, _round!.Mode, _round.Level, _round.Difficulty, _round.Stars);
         _screen = Screen.Done;
         ToTop();
         StateHasChanged();
@@ -523,18 +637,31 @@
 
     private string DotClass(int i) => i == _round!.Index && _screen == Screen.Play && !_round.Solved
         ? "now"
+        : _skipped.Contains(i) ? "skip"
         : _results[i] switch { true => "star", false => "done", _ => "" };
 
     private string ModeName(GameMode m) => m switch
     {
         GameMode.Letters => From.Ui.Letters,
         GameMode.Words => From.Ui.Words,
+        GameMode.Count => From.Ui.Count,
         _ => From.Ui.Numbers,
+    };
+
+    /// <summary>The Count game uses the same board as Numbers.</summary>
+    private static string BoardKind(GameMode m) => m == GameMode.Count ? "numbers" : m.ToString().ToLowerInvariant();
+
+    private static string DifficultyIcon(int difficulty) => difficulty switch
+    {
+        1 => "🌱",
+        2 => "🌿",
+        _ => "🌳",
     };
 
     private string ModeSample(GameMode m)
     {
-        if (m == GameMode.Numbers) return "1 2 3";
+        if (m == GameMode.Numbers) return "7 2 9";
+        if (m == GameMode.Count) return "1→2→3";
         if (m == GameMode.Words) return "🐱 🍎 🚗";
         var abc = Data[To.Code].Alphabet;
         return string.Join(' ', abc.Take(3));
@@ -556,6 +683,8 @@
 
     public void Dispose()
     {
+        _ = JS.InvokeVoidAsync("friends.unlistenGameKeys").AsTask().ContinueWith(_ => { });
+        _self?.Dispose();
         _life.Cancel();
         _life.Dispose();
     }

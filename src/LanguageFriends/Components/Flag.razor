@@ -1,0 +1,124 @@
+@* A round flag pin, drawn as SVG shapes (Windows shows no flag emoji). It is drawn in a 36 × 36 box and placed
+   with X, Y (the centre) and R (the radius) inside the SVG it is used in, such as the kid's shirt.
+   The flags are simplified: no coats of arms. Arabic has two kids: Lebanese Arabic gets the flag of Lebanon,
+   Standard Arabic (spoken in many countries, the flag of none) gets a green badge with the letter ع. *@
+
+<g transform="translate(@F(X - R) @F(Y - R)) scale(@F(R / 18))">
+    <clipPath id="@_id"><circle cx="18" cy="18" r="18" /></clipPath>
+    <g clip-path="url(#@_id)">
+        @switch (Code)
+        {
+            case "da-DK": @Nordic("#c8102e", "#ffffff") break;
+            case "sv-SE": @Nordic("#006aa7", "#fecc00") break;
+            case "fi-FI": @Nordic("#ffffff", "#002f6c") break;
+            case "nb-NO":
+                @Nordic("#ba0c2f", "#ffffff", 8)
+                <rect x="11" y="0" width="4" height="36" fill="#00205b" />
+                <rect x="0" y="16" width="36" height="4" fill="#00205b" />
+                break;
+            case "en-GB":
+                <rect width="36" height="36" fill="#012169" />
+                <path d="M0 0 L36 36 M36 0 L0 36" stroke="#ffffff" stroke-width="7" />
+                <path d="M0 0 L36 36 M36 0 L0 36" stroke="#c8102e" stroke-width="2.4" />
+                <rect x="13" y="0" width="10" height="36" fill="#ffffff" />
+                <rect x="0" y="13" width="36" height="10" fill="#ffffff" />
+                <rect x="15" y="0" width="6" height="36" fill="#c8102e" />
+                <rect x="0" y="15" width="36" height="6" fill="#c8102e" />
+                break;
+            case "fr-FR": @Vertical("#0055a4", "#ffffff", "#ef4135") break;
+            case "it-IT": @Vertical("#009246", "#ffffff", "#ce2b37") break;
+            case "ro-RO": @Vertical("#002b7f", "#fcd116", "#ce1126") break;
+            case "nl-NL": @Horizontal("#ae1c28", "#ffffff", "#21468b") break;
+            case "de-DE": @Horizontal("#000000", "#dd0000", "#ffce00") break;
+            case "bg-BG": @Horizontal("#ffffff", "#00966e", "#d62612") break;
+            case "lt-LT": @Horizontal("#fdb913", "#006a44", "#c1272d") break;
+            case "et-EE": @Horizontal("#0072ce", "#000000", "#ffffff") break;
+            case "pl-PL":
+                <rect width="36" height="18" fill="#ffffff" />
+                <rect y="18" width="36" height="18" fill="#dc143c" />
+                break;
+            case "uk-UA":
+                <rect width="36" height="18" fill="#0057b7" />
+                <rect y="18" width="36" height="18" fill="#ffd700" />
+                break;
+            case "es-ES":
+                <rect width="36" height="36" fill="#aa151b" />
+                <rect y="9" width="36" height="18" fill="#f1bf00" />
+                break;
+            case "pt-PT":
+                <rect width="36" height="36" fill="#da291c" />
+                <rect width="14" height="36" fill="#046a38" />
+                <circle cx="14" cy="18" r="6" fill="#ffe900" />
+                <circle cx="14" cy="18" r="3.4" fill="#da291c" stroke="#ffffff" stroke-width="1.2" />
+                break;
+            case "lv-LV":
+                <rect width="36" height="36" fill="#9e3039" />
+                <rect y="14.4" width="36" height="7.2" fill="#ffffff" />
+                break;
+            case "tr-TR":
+                <rect width="36" height="36" fill="#e30a17" />
+                <circle cx="15" cy="18" r="8" fill="#ffffff" />
+                <circle cx="17" cy="18" r="6.4" fill="#e30a17" />
+                <polygon points="@Star(24.5, 18, 3.6)" fill="#ffffff" />
+                break;
+            case "ar-LB":
+                <rect width="36" height="36" fill="#ed1c24" />
+                <rect y="9" width="36" height="18" fill="#ffffff" />
+                <polygon points="18,10.5 24,19 21,19 25.5,24.5 10.5,24.5 15,19 12,19" fill="#00a651" />
+                <rect x="17" y="24" width="2" height="2.5" fill="#00a651" />
+                break;
+            case "ar-SA":
+                <rect width="36" height="36" fill="#1b7f4b" />
+                @* Razor reserves <text>, so the SVG text element is written as markup. *@
+                @((MarkupString)"<text x=\"18\" y=\"25\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#ffffff\">ع</text>")
+                break;
+            default:
+                <rect width="36" height="36" fill="#dee2e6" />
+                break;
+        }
+    </g>
+    <circle cx="18" cy="18" r="17.2" fill="none" stroke="#ffffff" stroke-width="1.6" />
+    <circle cx="18" cy="18" r="18.4" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="1" />
+</g>
+
+@code {
+    [Parameter, EditorRequired] public string Code { get; set; } = "";
+    [Parameter] public double X { get; set; }
+    [Parameter] public double Y { get; set; }
+    [Parameter] public double R { get; set; } = 12;
+
+    private readonly string _id = "f" + Guid.NewGuid().ToString("N")[..8];
+
+    private static string F(double v) => v.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture);
+
+    /// <summary>A Nordic cross, set towards the pole side as on the real flags.</summary>
+    private static RenderFragment Nordic(string field, string cross, double width = 6) => __builder =>
+    {
+        <rect width="36" height="36" fill="@field" />
+        <rect x="@F(13 - width / 2)" y="0" width="@F(width)" height="36" fill="@cross" />
+        <rect x="0" y="@F(18 - width / 2)" width="36" height="@F(width)" fill="@cross" />
+    };
+
+    private static RenderFragment Vertical(string a, string b, string c) => __builder =>
+    {
+        <rect width="12" height="36" fill="@a" />
+        <rect x="12" width="12" height="36" fill="@b" />
+        <rect x="24" width="12" height="36" fill="@c" />
+    };
+
+    private static RenderFragment Horizontal(string a, string b, string c) => __builder =>
+    {
+        <rect width="36" height="12" fill="@a" />
+        <rect y="12" width="36" height="12" fill="@b" />
+        <rect y="24" width="36" height="12" fill="@c" />
+    };
+
+    /// <summary>The points of a five-pointed star around (cx, cy).</summary>
+    private static string Star(double cx, double cy, double r) =>
+        string.Join(' ', Enumerable.Range(0, 10).Select(i =>
+        {
+            var a = Math.PI / 5 * i - Math.PI / 2 - Math.PI / 2;   // first point towards the crescent, as on the flag
+            var rr = i % 2 == 0 ? r : r * 0.4;
+            return $"{F(cx + rr * Math.Cos(a))},{F(cy + rr * Math.Sin(a))}";
+        }));
+}

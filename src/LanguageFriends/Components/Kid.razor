@@ -106,12 +106,19 @@
 
         @* ---- Accessories ---- *@
         @Extras
+
+        @* ---- A round flag pin on the shirt ---- *@
+        @if (ShowFlag)
+        {
+            <Flag Code="@Language.Code" X="134" Y="194" R="17" />
+        }
     </g>
 </svg>
 
 @code {
     [Parameter, EditorRequired] public Language Language { get; set; } = default!;
     [Parameter] public Mood Mood { get; set; } = Mood.Idle;
+    [Parameter] public bool ShowFlag { get; set; } = true;
 
     private readonly string _id = "k" + Guid.NewGuid().ToString("N")[..8];
 

@@ -13,4 +13,6 @@ public sealed record UiText(
     string MyLanguage,
     string PlayAgain,
     string Voices,
-    string NotInMine);
+    string NotInMine,
+    string Count,
+    string PickHint);
